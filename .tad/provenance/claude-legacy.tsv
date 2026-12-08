@@ -1,4 +1,4 @@
-# schema=1 rows=2150
+# schema=1 rows=2162
 agents-md	0a3cb65892584600445f33c5ba7bd364e0cd20d1	-
 agents-md	14712afefb0ffb07c08f0ad917cfd3810806ec95	-
 agents-md	1d1cd72bbea0b974bce534b868e8cc4ba35c6a1d	-
@@ -48,6 +48,7 @@ agents-md	c5796df72a1b80f0a2b042410f6bba2150ff6343	-
 agents-md	c5cbb83e8bc14f4a3eb5583696bc9af1f1722eef	-
 agents-md	c89094c2e2c47816edd400acf84941853d898ada	-
 agents-md	cb4a4a0002d84c911ba235dad4894c2f706bd5e3	-
+agents-md	ceef321a6d9a863119dd10b8b3c96842bd3d9b89	-
 agents-md	d65b198acf96474eaf0ba966453e9f5647698c78	-
 agents-md	d887cfd0277ec220cb4f4ec5c6b7ce3039cf4014	-
 agents-md	db727cb372143d9379a75a90ce2dd2713ddee2ad	-
@@ -432,6 +433,7 @@ skill	044c409d97ec7480b60b4639043229b8ca4a90c4	alex/SKILL.md
 skill	0454efe9fe00268ad6b6b2c8837f481c2125a33c	web-ui-design/tools/tool-registry.md
 skill	0485a41d1348e27036729b2526e5742cd371d4b4	web-frontend/references/component-architecture.md
 skill	048c3465240b98bb8b18679e12284e78dd11b0ff	tad-help/SKILL.md
+skill	04f3c4c829dfa09c4c7ddb7e00d79e0aa7e08052	alex/SKILL.md
 skill	053b7d07676a3eb6d23a31b2a6b43cdfd8b1808c	web-testing/scripts/cwv-budget-check.sh
 skill	05d4adbbe52f101bf89ea3c840bed36c1e5a610e	_archived/error-handling.md
 skill	062cc8137b81c0a4d79e06cb8cbe1c99991f2eec	tad-update/SKILL.md
@@ -705,6 +707,7 @@ skill	2d9acc05f95c9c404f0a97e223541eb6d7a5d4f1	alex/SKILL.md
 skill	2daf427a7e2d5857cffde31c410027c885d2eef6	agent-orchestration/examples/agent-orchestration-fixture.md
 skill	2e023241f5a34d0ce1748005fcb36e564499d26a	web-frontend/SKILL.md
 skill	2e0785fdbe2eb0e7ad5bf96f5a6e203f3c3a8a17	gate/SKILL.md
+skill	2e3904e6a3face6941f495dde8729bbdd6b8bd9c	cora/SKILL.md
 skill	2ea505bcdbaf5681414c59393ee23fc6a1f10bae	product-thinking/adapters/content.md
 skill	2eaf7d4ad2867fce6211e0438ebf70bf69ced8a9	web-testing/references/agentic-testing-rules.md
 skill	2f1d6304a4214164b6cb8c65ae5812e8f2214937	_archived/i18n-translation.md
@@ -763,6 +766,7 @@ skill	375a48dc28b91735e54ab898244aaaee051220b0	ai-tool-integration/examples/cli-
 skill	376fefd98f4ab30058f5b8ab7721f65671cc9a58	cora/references/requirement-clarification.md
 skill	379538a32e9cc2630a45b2c63d01417481a15c4c	_archived/writing-skills.md
 skill	37a63104efff07a4bbbde28f4433229c950667bb	alex/SKILL.md
+skill	37c13f0116525ae701817a6e1f2605401d8a1f2e	gate/SKILL.md
 skill	37df71fd81378ba4ef03087516d4298a076d7e1d	web-ui-design/tools/component-matrix.md
 skill	37f69a888a14691a1d4e034118c7a0aee17654fa	web-deployment/references/monitoring-rules.md
 skill	3809da3354c1ff268e139b86367d916c5d7ee53f	capability-builder/references/evolve-protocol.md
@@ -968,6 +972,7 @@ skill	51c57e46d9f401cca2aa9a73ba8dfc9b1f1614b8	ai-prompt-engineering/LICENSE-ATT
 skill	51e7c891ae43ea64da654f3a213c6a7860e9dcdb	ai-guardrails/references/output-validation.md
 skill	51f5655cd27b7000657d5749bc03187fc540da0a	product-thinking/adapters/hardware.md
 skill	52165ec7a3dbfe5887231a291c9b77acabe7365f	release-runbook/SKILL.md
+skill	52341cf58aa2f0b52ae3737e24abb55485b34e6d	release-runbook/references/publish-ops.md
 skill	5278213ea09a41044152e42d48ce4bdadbf223ff	rag-retrieval/references/hybrid-rerank-rules.md
 skill	52a42c467781adca5638ea9ffe37c714bf28be19	tad-help/SKILL.md
 skill	52afa9c1fdc1583a09f435ae44b10221f5d3f1c4	_archived/marketing-copywriting.md
@@ -1074,6 +1079,7 @@ skill	63d0eb29e4a5d24c6d4be9e45c11b1012143c8a5	research-notebook/SKILL.md
 skill	63d971c2077c43f2e3912f8bf4dca7db80533f32	blake-lite/SKILL.md
 skill	63ddd283f1064c6794019743abf6a6d7e9dd64ef	tad-help/SKILL.md
 skill	643833bdc12ef1600f795d61f645d8355079c73d	save-skill/SKILL.md
+skill	643fe895822752c7d99153bb9a2345a774a923c6	tad-help/SKILL.md
 skill	645834a542552e44611983856ac10077ad01959b	ai-podcast-production/references/script-writing.md
 skill	6480876d7d941f0c09db8ee5e7c0d3f7df167c2f	blake/SKILL.md
 skill	649297709d27ad045a533adb05479f0340ff0490	ai-agent-architecture/SKILL.md
@@ -1102,8 +1108,10 @@ skill	67184213b3c98213af4e601f5b2795d3deef417b	alex/references/socratic-inquiry-
 skill	671f006caeece3058dee31dd8653ee2a8f9b678a	release-runbook/SKILL.md
 skill	674ae5e27399f168780df98bdce2f77f8d3fd9fc	synthetic-data/references/deduplication-rules.md
 skill	6754ccf904a261caa2af224078e187f294c1edd1	ai-agent-architecture/references/need-an-agent.md
+skill	6754fd205e309fb2d875ce2c82b01d07149bbe83	alex/references/publish-protocol.md
 skill	67651343d173f62fa57d9b973ac1c15f181cd72a	blake/SKILL.md
 skill	67bf954ad993986704019db6a5ffd18c1e5d8862	ai-podcast-production/SKILL.md
+skill	67ced566733f01e24b618e822b1f1cd45b4f8974	alex/references/research-plan-protocol.md
 skill	685129d9076ab82d4b1c733ac354ac18e28b0c72	alex/SKILL.md
 skill	6869de286a89e916e2cd92e706b379fa25769c8d	web-ui-design/DESIGN-TEMPLATE.md
 skill	68c049d28d1b0e62a0f298898579e7ffb7eb911a	llm-observability/references/cost-attribution-rules.md
@@ -1268,6 +1276,7 @@ skill	80adb0c331ce2e9de453fe941b2ad7b3d2f09161	alex/references/design-protocol.m
 skill	8103af664760decbc744adeee902dcb9f1034b7c	video-creation/scripts/failure-mode-precheck.sh
 skill	8129fc90c2a84139ff4e7dfeac97154aba78d386	alex/references/workflow-completion-trigger.md
 skill	8139ff6255f95afacedb25f139c763efc40cd30b	alex/references/distillation-loop-protocol.md
+skill	81570adb7ac46445d35bf30fdd2b95babbb86908	alex/references/handoff-creation-protocol.md
 skill	81739958dbd1839a3f059f535c532e0c9238a900	alex/references/research-track-protocol.md
 skill	817729d3166f6b153379e1c14e840d79332deb4d	web-testing/SKILL.md
 skill	829335eb952f2cda3611d41718e1af2eb17f836b	tad-help/SKILL.md
@@ -1506,6 +1515,7 @@ skill	a43f7bffdcb7183a06eac8a0c88c22b198f344a6	blake/SKILL.md
 skill	a488efdbea19471a8d84859a8adfc833297b4afe	academic-research/scripts/image-analysis.py
 skill	a491ca476d5f7159f0018d909c21dbe7c1a66f92	gate/SKILL.md
 skill	a4938fad035e2e6a37dbd08409dec3b9edf050c9	rag-retrieval/examples/rag-retrieval-fixture.md
+skill	a4ac43ba092f257ef73f30d0f9c84f9c9df2f2f0	blake/SKILL.md
 skill	a4bc2ace5add853222d125601326a65ccd552152	reading-companion/fixtures/sample.epub
 skill	a4f1d9dedbbe9b4ae604bd1f2b757bf0bc1f53a9	web-deployment/references/environment-config-rules.md
 skill	a523ce9d4745f82096f8eaeca3c7856df90f2fd8	code-security/references/sast-rules.md
@@ -1631,6 +1641,7 @@ skill	b470051e3225fcba92d064b767824dd2567b13a1	research-methodology/examples/fiv
 skill	b49a0a29067c31e38376faa6de5fd89c65e3d711	video-creation/references/tool-selection.md
 skill	b4b0f187861d350e3b9cf72ac447c098c61fdae6	llm-observability/SKILL.md
 skill	b4eb3f154059e23e8532cdeca442c3185ab159f4	ml-training/SKILL.md
+skill	b4f8c99bda37adb2876ef666efedb0fef133112f	blake/references/cross-model-invocation.md
 skill	b53de7a6bc3d7379fdf49b32dbd6b5e5f07ce91b	blake-lite/SKILL.md
 skill	b54008c27f76199982f90effc97efc1e5ee434c5	mobile-release/references/release-automation.md
 skill	b5651ede2d2ee0800eab93123bad0502ff569c6e	tad-help/SKILL.md
@@ -1649,6 +1660,7 @@ skill	b6e59fd6736f361732ee552e1c6697544e4d5b81	code-security/SKILL.md
 skill	b70016239691517a7b548376e7e57e16d681b120	product-thinking/CHANGELOG.md
 skill	b7411d2e860a7f50f108da47334de3ee409da669	blake/SKILL.md
 skill	b796703e92f31a6af4dca6763b3b250b6a7455c0	cora/SKILL.md
+skill	b7a7c428d409e898112fcbe1247a27413cf9676f	cora/references/conductor-protocol.md
 skill	b829ca55a1f4c8ea69fdd5fdf70af3a9d389c186	product-thinking/examples/pressure-test-example.md
 skill	b864397ce8094baa32cad5206a8031aa80ff870e	ai-evaluation/references/adversarial-rules.md
 skill	b88e58e175d01f5a2c8e461089d2a32f9c660a9c	blake-lite/SKILL.md
