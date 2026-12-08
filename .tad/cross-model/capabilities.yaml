@@ -7,15 +7,16 @@
 # NOTE: This file is catalog only (metadata per capability).
 # Fallback chains and orchestration logic live in config-workflow.yaml research_notebook.fallback_chains
 version: 1.0.0
-last_updated: 2026-05-03
+last_updated: 2026-11-30
 
 capabilities:
   codex_image_gen:
     platform: codex
-    cli_command: 'codex exec --full-auto "Generate image: {prompt}. Save the image to the project directory."'
+    cli_command: 'codex exec --sandbox workspace-write "Generate image: {prompt}. Save the image to the project directory."'
     description: "GPT Image-2 image generation (UI mockups, architecture diagrams, charts, icons)"
     output_location: "~/.codex/generated_images/ → copy to project directory"
-    verified: true
+    verified: false
+    verified_note: "verified in 2026-05 (spike-c) with the former full-auto flag, which Codex has since removed; the ~120s latency below was measured with that flag; the 2026-11 form (--sandbox workspace-write) is not run on a real Codex"
     spike_ref: "SPIKE-20260503-phase0/spike-c-results.md"
     use_when: "Need to generate images, diagrams, UI mockups, architecture visuals"
     dont_use_when: "Need photorealistic images / need precise pixel control / need vector output"
@@ -23,7 +24,7 @@ capabilities:
     budget: "GPT Plus credits, ≤20/month recommended"
     latency: "~120s per image"
     setup_required: false
-    notes: "codex exec --full-auto validated in Phase 2 dogfood (2026-05-02). --skip-git-repo-check needed for non-git dirs."
+    notes: "the former full-auto flag was validated in Phase 2 dogfood (2026-05-02); the 2026-11 form follows https://learn.chatgpt.com/docs/non-interactive-mode and is not run on a real Codex. --skip-git-repo-check needed for non-git dirs."
 
   notebooklm_research:
     deprecated: true

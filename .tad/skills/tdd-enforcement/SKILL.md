@@ -6,21 +6,17 @@ claude_subagent: "test-runner"
 fallback: "self-check"
 min_tad_version: "2.5"
 platforms: ["claude"]
-# New fields for opt-in skills (establishing pattern for future opt-in skills):
-opt_in: true
-config_key: "optional_features.tdd_enforcement.enabled"
 ---
 
 # TDD Enforcement Skill
 
 ## Purpose
 Guide Blake through RED-GREEN-REFACTOR cycle for each implementation unit.
-Opt-in via config.yaml — disabled by default.
+The default for every Blake (`test_first:` line, Blake `1_6_test_first`); this file is the optional longer guide to the RED-GREEN-REFACTOR cycle.
 
 ## When to Use
-- Enabled: `tdd_enforcement.enabled: true` in `.tad/config.yaml`
+- Always, except a wording-only change (`test_first: not-applicable`, Blake `1_6_test_first`)
 - Best for: New features, API changes, business logic
-- Less suited for: UI prototyping, config changes, documentation
 
 ## RED-GREEN-REFACTOR Cycle
 
@@ -60,7 +56,7 @@ For each task/AC in the handoff:
 ## Checklist (for Blake's self-check)
 
 ### Before Writing Any Implementation Code
-- [ ] Test file created for this task/AC
+- [ ] Failing check chosen and run (a test file where the project has a test suite)
 - [ ] Test written and confirmed FAILING (RED)
 
 ### After Implementation

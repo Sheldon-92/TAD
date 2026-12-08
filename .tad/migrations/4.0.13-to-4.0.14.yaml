@@ -1,0 +1,18 @@
+schema_version: 1
+from: "4.0.13"
+to: "4.0.14"
+generated_by: "manual"
+note: |
+  Patch v4.0.14 - the tiny tier and one-page rule, the project map template
+  and Cora's close step, test first and real-path acceptance with the
+  built-vs-designed check, the late-November harness fixes and small fixes,
+  shipped as the public base plus an allow-list of framework files.
+  Derivation: the framework selection paths (the gen-framework-provenance.sh
+  selection with the derive-sync-set.sh deny dirs) of the v4.0.13 tag tree
+  and of the release candidate tree (tracked-or-untracked paths), each sorted
+  with LC_ALL=C, saved as hop-paths-4013.txt and hop-paths-k.txt in the
+  release evidence. comm -23 of the two lists printed nothing, so there are no
+  framework deletes and no renames; the one added path is
+  .tad/templates/project-map-template.md. Both lists are by measurement.
+delete: []
+rename: []

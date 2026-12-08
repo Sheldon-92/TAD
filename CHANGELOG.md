@@ -5,6 +5,20 @@ All notable changes to the TAD Framework will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.14] - 2026-12-08
+
+Patch release: the framework changes made since 4.0.13 (a tiny form of the simple tier and a one-page rule, the project map Cora keeps, test first and real-path acceptance with a built-vs-designed check, the late-November harness fixes, and small fixes of 2026-12-07/08). Shipped as the 4.0.13 public base plus an allow-list of framework files.
+
+- **Tiny tier, one page, time and tokens** The simple tier has a tiny form (one Blake and one run reviewer for a change of one file and a few lines); whatever Cora asks the human to approve or accept fits on one page; the close line of a matter records its time and tokens. In `.agents/skills/cora/SKILL.md`, `.agents/skills/cora/references/conductor-protocol.md` and `.tad/templates/review-contract.md`.
+- **Project map** Cora keeps a project map (`.tad/project-knowledge/project-map.md` in each project, from the new template `.tad/templates/project-map-template.md`) and updates it at the close of each matter; the session-start hook `.tad/hooks/startup-health.sh` says when the map is older than the project's changes; `AGENTS.md` has the read line. The close step is in `.agents/skills/cora/SKILL.md` and `.agents/skills/cora/references/conductor-protocol.md`.
+- **Test first, real-path acceptance, built vs designed** Test first is the default for anything a program runs or parses (a `test_first:` line the run reviewer checks); acceptance runs the real path; the completion report carries `## Built vs designed`, checked by the run reviewer. In `.agents/skills/blake/SKILL.md`, `.agents/skills/gate/SKILL.md`, `.agents/skills/cora/SKILL.md`, `.agents/skills/alex/references/handoff-creation-protocol.md`, `.tad/skills/tdd-enforcement/SKILL.md`, `.tad/templates/review-contract.md`, `.tad/templates/handoff-a-to-b.md`; the `tdd_enforcement` switch is retired from `.tad/config.yaml`.
+- **Harness fixes of late November** The removed Codex flag is replaced by `--sandbox workspace-write` in the live instruction files (`.agents/skills/blake/references/cross-model-invocation.md`, `.tad/guides/cross-model-invocation.md`, `.tad/cross-model/capabilities.yaml` and others); a new read-only `release-verify.sh agents-size` mode warns when `AGENTS.md` grows past 24,576 bytes; the Known Gaps detail of `AGENTS.md` moved to `docs/MULTI-PLATFORM.md`; corrections in the runtime ledgers `.tad/runtime-compat/*.md`, `INSTALLATION_GUIDE.md` and `ROADMAP.md`.
+- **Small fixes of 2026-12-07/08** `.tad/hooks/lib/component-health-check.sh` falls back to the template baseline only in the framework source repo (target projects are unchanged); `.tad/hooks/lib/state-surface-check.sh` runs under the stock `/bin/bash` 3.2; `.tad/templates/completion-report.md` has the `## Test first` and `## Built vs designed` sections.
+- **Corrections to the 4.0.13 note** The 4.0.13 release note is unchanged; its corrections are in `docs/releases/v4.0.14-release.md` (section "Corrections to the 4.0.13 note").
+### Known
+
+- Carried as known: the three pack-meta P1 findings of the 4.0.12 review; the `ac2.12` sequence of `.tad/tests/installer-data-safety-fixture.sh` stays red as carried; the light acceptance of the test-first and built-vs-designed rules (Gate 4 CONDITIONAL); `ci/tad-tests.yml` is still held.
+
 ## [4.0.13] - 2026-11-23
 
 Patch release: fixes for what 4.0.12 left open (upgrade release notes, pack files left stale by upgrades, the structural check after a fresh install) and an automatic check of the bug-fix evidence. Shipped as the 4.0.12 public base plus an allow-list of framework files.

@@ -151,6 +151,20 @@ if [ -n "$COMPONENTS_LINE" ]; then
 ${COMPONENTS_LINE}"
 fi
 
+# Project map freshness (s-map-freshness): reminder only, when the map exists and project files
+# (record folders excluded) are newer than it. One find; never blocks, never changes the exit status.
+MAP_FILE=".tad/project-knowledge/project-map.md"
+if [ -f "$MAP_FILE" ]; then
+  MAP_NEWER=$(find . \( -name .git -o -name node_modules -o -path ./.tad/evidence -o -path ./.tad/archive \
+    -o -path ./.tad/active -o -path ./.tad/memory -o -path ./.claude/worktrees -o -name .DS_Store \) \
+    -prune -o -type f -newer "$MAP_FILE" \
+    ! -path "./${MAP_FILE}" -print 2>/dev/null | wc -l | tr -d '[:space:]')
+  if [ "${MAP_NEWER:-0}" -gt 0 ] 2>/dev/null; then
+    SUMMARY="${SUMMARY}
+Project map: ${MAP_NEWER} files changed since ${MAP_FILE}; Cora updates the map at the start of the next piece of work."
+  fi
+fi
+
 # Update reminder (EPIC-20261022-tad-update-flow Phase 2): at most one extra line per day per project,
 # only when a newer TAD exists and the envelope names a session. Reminder only: it starts nothing.
 if [ -f "${SCRIPT_DIR}/lib/update-reminder.sh" ]; then

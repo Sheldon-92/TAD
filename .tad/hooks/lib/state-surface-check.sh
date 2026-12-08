@@ -255,6 +255,17 @@ fi
 
 # ---- Check 6: Knowledge Ingress unconditional read routes exist ------------
 AGENTS_FILE="$REPO/AGENTS.md"
+# Route extraction lives in a function: bash 3.2 cannot parse a `case` pattern's
+# `)` inside a `$( )` that sits in a heredoc body, so the heredoc only calls it.
+c6_ingress_routes() {
+  awk '/^## Knowledge Ingress/{found=1; next} found && /^## /{exit} found{print}' "$AGENTS_FILE" \
+    | while IFS= read -r ingress_line; do
+        case "$ingress_line" in
+          *' If '*|*'Before editing'*) continue ;;
+        esac
+        printf '%s\n' "$ingress_line" | grep -oE '`\.tad/[^`]+`' | tr -d '`' || true
+      done | LC_ALL=C sort -u
+}
 if [ ! -f "$AGENTS_FILE" ]; then
   fail check6 "AGENTS.md missing"
 else
@@ -275,13 +286,7 @@ else
       c6_bad=1
     fi
   done <<EOF
-$(awk '/^## Knowledge Ingress/{found=1; next} found && /^## /{exit} found{print}' "$AGENTS_FILE" \
-  | while IFS= read -r ingress_line; do
-      case "$ingress_line" in
-        *' If '*|*'Before editing'*) continue ;;
-      esac
-      printf '%s\n' "$ingress_line" | grep -oE '`\.tad/[^`]+`' | tr -d '`' || true
-    done | LC_ALL=C sort -u)
+$(c6_ingress_routes)
 EOF
   if [ "$c6_count" -eq 0 ]; then
     fail check6 "no unconditional Knowledge Ingress routes extracted from AGENTS.md"

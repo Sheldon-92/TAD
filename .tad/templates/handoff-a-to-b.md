@@ -31,11 +31,11 @@ risk_triggers: [none]
 rubric_ac: none
 # look_first: a read-only look first when the result acts on a system outside this repo or on real user or project data: the record path (Cora run .tad/evidence/yolo/{epic-slug}/phase{N}-look.md; direct /alex .tad/evidence/reviews/alex/<slug>/look.md), or "not-needed: <reason>" (design-protocol step1_2_look_first)
 look_first: "not-needed: <reason>"
-# real_paths: each path the change takes in the real environment, run once by the Gate 3 run reviewer (the Gate 4 acceptor also does what the human will do); protocol text = a named scenario walk; impossible → not-run: <reason> (a paid run, i.e. billed separately in real money, a plan session is not one; the human's own account or device, production/outward, a capability this harness lacks)
+# real_paths: each path the change takes in the real environment, run once by the Gate 3 run reviewer (the Gate 4 acceptor also does what the human will do); for text whose user reads it (a protocol, a prompt, a document) it is a named scenario walk of that reading, quoting file:line; impossible → not-run: <reason> (a paid run, i.e. billed separately in real money, a plan session is not one; the human's own account or device, production/outward, a capability this harness lacks); a grep or count of the changed file is a §9.1 row, never a real path; on the simple tier the journal verification is the real path: when the change alters what a program runs or parses it runs the built thing; a grep there is accepted only for a wording-only change (the `not-applicable` condition, review contract §5 run)
 real_paths:
   - id: RP1
     path: "[the path a user takes]"
-    run: "[the command or call, or a named scenario walk for protocol text]"
+    run: "[the command or call, or a named scenario walk for text whose user reads it]"
 ---
 
 # Handoff Document for Agent B (Blake)
@@ -46,7 +46,7 @@ real_paths:
 **Date:** [Current Date]
 **Project:** [Project Name]
 **Task ID:** TASK-[YYYYMMDD]-[###]
-**Handoff Version:** 4.0.13
+**Handoff Version:** 4.0.14
 **Epic:** N/A <!-- Optional: EPIC-{YYYYMMDD}-{slug}.md (Phase {N}/{M}) -->
 **Supersedes:** N/A <!-- Optional: HANDOFF-YYYYMMDD-{slug}.md — cite previous handoff if this one supersedes. Enables /tad-maintain drift check (Phase 1 P1.2.c) to propose archiving the superseded one. -->
 
@@ -418,7 +418,7 @@ graph LR
 - Each task targets ONE file (or 2-3 closely related files)
 - Operation is specific: "Add validateInput() function" not "add validation"
 - Verification is runnable: a grep, test, or build command
-- If TDD mode is enabled, each micro-task = one RED-GREEN-REFACTOR cycle
+- A micro-task that changes what a program runs or parses starts from its failing check (`test_first:`, Blake `1_6_test_first`)
 
 ---
 
@@ -764,4 +764,4 @@ Blake完成后填写：
 
 **Handoff Created By**: Alex (Agent A)
 **Date**: [Date]
-**Version**: 4.0.13
+**Version**: 4.0.14

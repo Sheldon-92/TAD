@@ -1,6 +1,6 @@
 # TAD Installation Guide
 
-**Version 4.0.13 — Cora, Alex and Blake are the Default, Codex / OpenCode / Cursor / Claude Code are supported runtimes**
+**Version 4.0.14 — Cora, Alex and Blake are the Default, Codex / OpenCode / Cursor / Claude Code are supported runtimes**
 
 ## 安装方式
 
@@ -62,7 +62,7 @@ cd .. && rm -rf .tad-source
 
 ```bash
 # 验证安装
-cat .tad/version.txt          # 应显示 4.0.13
+cat .tad/version.txt          # 应显示 4.0.14
 ls .agents/skills/ | wc -l    # 应 >= 20（框架 skills + packs）
 
 # 默认：从 Cora 开始（Codex 用 $cora）。说清想要的结果，她安排 Epic，你说「继续」后她通过 subagent 和 gate 跑完
@@ -214,7 +214,7 @@ bash tad.sh --platform codex --yes
 - Codex 无等价的 Skill matcher，`pre-accept-check.sh` 和 `pre-gate-check.sh` 需手动运行
 - skill 引用按各自 `.agents/skills/<skill>/` 基目录解析；激活时间约 65 秒
 
-**Known Gaps（OpenCode / Cursor）**：P2 lifecycle hooks 未实现（`.opencode/plugins/tad.ts`、`.cursor/hooks.json`）；P4 真机回归未跑。
+**Known Gaps（OpenCode / Cursor）**：P2 lifecycle hooks 已实现（OpenCode：`.opencode/plugins/tad-hooks.ts`；Cursor：`.cursor/hooks.json` 加 `.tad/hooks/lib/cursor-*.sh`）；OpenCode 2.x 上未实测（2026-11-30）；残项与真机回归记录见 `docs/MULTI-PLATFORM.md` 的 Known Gaps。
 
 ## 常见问题
 

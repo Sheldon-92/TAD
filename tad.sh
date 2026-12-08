@@ -76,7 +76,7 @@ fi
 # or the ROOT FIX block in main() (failure), never from this literal.
 # It is used ONLY before the source is fetched (banner) and as a last-resort
 # fallback if the source version.txt is unreadable.
-TARGET_VERSION="4.0.13"
+TARGET_VERSION="4.0.14"
 REPO_URL="https://github.com/Sheldon-92/TAD"
 DOWNLOAD_URL="https://github.com/Sheldon-92/TAD/archive/refs/heads/main.tar.gz"
 VERSION_URL="https://raw.githubusercontent.com/Sheldon-92/TAD/main/.tad/version.txt"
@@ -1901,7 +1901,7 @@ KNOWN_PLATFORMS="codex opencode cursor claude-code"
 # v3.2 (Epic P3): lifecycle hooks now land for both — the OpenCode hooks
 # plugin (.opencode/plugins/tad-hooks.ts) and the Cursor hooks wiring
 # (.cursor/hooks.json) are projected byte-identically above; residual
-# per-runtime boundaries are named in AGENTS.md Known Gaps (P2/P4 rows).
+# per-runtime boundaries are named in AGENTS.md Known Gaps and docs/MULTI-PLATFORM.md (P2/P4 rows).
 # `both` and every other value containing `claude` (claude, claudecode,
 # claude-code,codex, "claude-code " with trailing space, ...) stay rejected
 # before any mutation: only the exact string `claude-code` is accepted, in the

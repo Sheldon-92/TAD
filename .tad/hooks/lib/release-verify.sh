@@ -148,6 +148,15 @@
 #       the installer reads`); exit 1 = 0 lines or no section; exit 2 = usage / tad.sh,
 #       CHANGELOG.md or the `_bre=` line missing. Exit 1 blocks for every release type.
 #
+#   agents-size <repo_root>
+#       Read-only size check of <repo_root>/AGENTS.md (Codex reads project instructions up to
+#       project_doc_max_bytes, default 32768 bytes; https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+#       The warning line is `WARN agents-size: AGENTS.md <n> bytes > 24576 (...)`; at or below
+#       24576 bytes the line is `PASS agents-size: AGENTS.md <n> bytes <= 24576`.
+#       Exit 0 = PASS or WARN (a warning never blocks; the release record notes it);
+#       exit 2 = usage / AGENTS.md missing or unreadable (ERROR + GATE line on stderr).
+#       Exit 1 is not used.
+#
 #   Dual-tree mirror modes — REMOVED in v3.0.0 (single skill tree;
 #       nothing to mirror). Replaced by `structural` (.agents/skills byte-identity).
 #       Any caller still invoking them gets usage exit 2 (fail-closed).
@@ -190,6 +199,7 @@ usage() {
   echo "  release-verify.sh archive-links <repo_root> [<ref>]" >&2
   echo "  release-verify.sh archive-links --tarball <file>" >&2
   echo "  release-verify.sh release-notes <repo_root> <version>" >&2
+  echo "  release-verify.sh agents-size <repo_root>" >&2
 }
 
 if [ ! -f "$DERIVE" ]; then
@@ -1473,6 +1483,25 @@ VERSION_SWEEP_EOF
       echo "RELEASE-NOTES: $rn_ver $rn_n line(s) the installer reads"; exit 0
     fi
     echo "RELEASE-NOTES: $rn_ver 0 lines the installer reads (pattern from tad.sh _bre)"; exit 1
+    ;;
+
+  # ───────────────────────── agents-size ─────────────────────────
+  agents-size)
+    # Read-only. Warn (exit 0) above 24576 bytes; the Codex default limit is 32768.
+    as_root="${2:-}"
+    as_file="$as_root/AGENTS.md"
+    if [ $# -ne 2 ] || [ -z "$as_root" ] || [ ! -f "$as_file" ] || [ ! -r "$as_file" ]; then
+      echo "ERROR agents-size: AGENTS.md not found in $as_root" >&2
+      echo "GATE: release-verify agents-size exit=2" >&2
+      exit 2
+    fi
+    as_n=$(( $(LC_ALL=C wc -c < "$as_file") ))
+    if [ "$as_n" -gt 24576 ]; then
+      echo "WARN agents-size: AGENTS.md $as_n bytes > 24576 (Codex project_doc_max_bytes default 32768; https://learn.chatgpt.com/docs/agent-configuration/agents-md)"
+    else
+      echo "PASS agents-size: AGENTS.md $as_n bytes <= 24576"
+    fi
+    exit 0
     ;;
 
   *)

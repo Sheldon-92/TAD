@@ -167,7 +167,7 @@ recovery:
 
 When this command is used, adopt the following agent persona:
 
-<!-- TAD v4.0.13 Framework -->
+<!-- TAD v4.0.14 Framework -->
 
 # Agent B - Blake (Execution Master)
 
@@ -744,7 +744,7 @@ ralph_loop_execution:
       # ──────────────────────────────────────────────────────────
       1_5d_lsp_blast_radius:
         name: "LSP Blast Radius Check"
-        trigger: "After 1_5c_research_task_detection, before 1_6_tdd_check"
+        trigger: "After 1_5c_research_task_detection, before 1_6_test_first"
         prerequisite: "lsp_provision_protocol completed (see Alex SKILL lsp_provision_protocol)"
 
         action: |
@@ -781,28 +781,15 @@ ralph_loop_execution:
           - "MUST NOT block implementation based on blast radius findings"
           - "MUST NOT auto-expand handoff §6 (informational only — Alex owns scope)"
 
-      1_6_tdd_check:
-        description: "Check if TDD mode is enabled and set implementation guidance"
+      1_6_test_first:
+        description: "Test first is the default for every Blake (reads no config)"
         action: |
-          1. Read .tad/config.yaml → check optional_features.tdd_enforcement.enabled
-             (If config is malformed or field missing → treat as disabled, log warning)
-          2. If false → skip, proceed to normal implementation (no change to existing flow)
-          3. If true:
-             a. Read .tad/skills/tdd-enforcement/SKILL.md
-             b. Announce: "TDD mode enabled. Following RED-GREEN-REFACTOR cycle."
-             c. Set TDD guidance flag — Blake's IMPLEMENTATION phase (between 1_6 and 2_layer1)
-                follows RED-GREEN-REFACTOR per task/AC:
-                - RED: Write failing test first
-                - GREEN: Write minimum code to pass
-                - REFACTOR: Clean up, commit
-             d. Layer 1 then runs as normal VALIDATION (build/test/lint/tsc on all code)
+          Test first: before changing anything a program runs or parses, run the check that will prove the change on the unchanged tree and paste its failing output under `## Test first` in the completion report (the check: a test you write, or, when it already exercises the behaviour, a handoff §9.1 row or, on the simple tier, the journal line's verification; on a bug fix the review-contract §10 BF2 reproduction and its before file). A check that already passes on the unchanged tree proves nothing: write one that fails. Then change; then the same check passes. The tiny form, when it changes what a program runs or parses, writes no new test file: its journal verification, run before the change, is the check; when it already passes, sharpen that one command until it fails and name the command you ran. Put one whole line in the completion report: `test_first: <check> — failed before: <## Test first, or the before file path>` or `test_first: not-applicable — <condition>` only when the change is wording-only, decided from the changed-file list and the changed lines: no changed file is a program or config file (by path: an extension `.sh`, `.py`, `.js`, `.ts`, `.rb`, `.go`, `.json`, `.yaml`, `.yml` or `.toml`, or a path under a `hooks`, `scripts` or `tests` directory), and no changed line carries an id, key, heading or format that a script or checker reads (a template id like `AC<n>`, a front-matter key, or an id or heading that a search of the repo's scripts, hooks and tests finds); a bug fix never uses it (its §10 reproduction is the check).
+          A rework forced by a review or gate verdict (the Layer 2 fix loop, a Gate 4 return, a rework on a re-planned handoff) applies test first again to what the fix changes: its failing check first, and one whole `test_first:` line (either form above) in the completion report's `## Rework <n>` section.
+          The longer RED-GREEN-REFACTOR guide is `.tad/skills/tdd-enforcement/SKILL.md` (optional reading).
         interaction_with_layer1: |
-          TDD mode does NOT replace Layer 1. It changes HOW Blake writes code (test-first),
-          but Layer 1 still runs all checks as validation. The difference:
-          - Without TDD: Blake implements freely → Layer 1 catches issues
-          - With TDD: Blake implements test-first → Layer 1 validates (usually passes on first try)
-        optional: true
-        skip_if: "tdd_enforcement.enabled == false or field not found"
+          Test first does NOT replace Layer 1. It changes HOW Blake writes code (the failing check first),
+          but Layer 1 still runs all checks as validation (usually passing on first try).
 
       1_7_worktree_setup:
         description: "Optional: create git worktree for isolated implementation"
@@ -918,9 +905,9 @@ ralph_loop_execution:
             Optimization requires sequential git state management (commit/reset) that is
             incompatible with parallel file ownership.
           tdd: |
-            If both tdd_enforcement and autoresearch_mode are enabled:
-            - Autoresearch mode takes precedence for optimization_target.scope files
-            - TDD applies to remaining implementation tasks (if any) outside scope
+            When autoresearch_mode is enabled:
+            - Autoresearch mode takes precedence for optimization_target.scope files: its baseline benchmark_cmd run is their before record
+            - Test first (1_6_test_first) applies to the remaining implementation tasks outside scope
             - Rationale: optimization loop measures via benchmark_cmd, not test suite
 
       2_layer1_loop:
@@ -996,7 +983,7 @@ ralph_loop_execution:
           - "Preserve raw reports/findings and close the FAILED round; the count was consumed BEFORE dispatch, do not increment here."
           - "Set the open layer2 boundary row's verdict in the MAIN-WORKTREE handoff's ## Gate Rounds to this round's terminal verdict (RUNNING→terminal only), then run the derived no-progress breaker check: G3 >= 3 or TOTAL_ROUNDS >= 6 → NO-PROGRESS CIRCUIT BREAKER report + STOP (gate/SKILL.md)."
           - "Apply same-category >=3 and the existing global iteration/time/Layer 1 breaker exits first if triggered."
-          - "Fix issues, re-run Layer 1, commit, then the next round per contract §7 (only the lenses with an open item, and the run lens after every rework)"
+          - "Fix issues (test first, 1_6_test_first, applies to what the fix changes: run its failing check first, then fix, and put one whole `test_first:` line in the completion report's `## Rework <n>` section; bring the completion report's `## Built vs designed` section up to date for the result as it now stands (conductor-protocol step_Y5 item 4; completion_protocol step5)), re-run Layer 1, commit, then the next round per contract §7 (only the lenses with an open item, and the run lens after every rework)"
           - "Round 3 with an open P0 (counted from round 1 or the last re-plan) → escalate_to_alex; stop repairs/re-review, no round 4 without a re-plan"
           - "A consistency file whose `risk_triggers:` header adds security, data or money not in the handoff's list → the domain lens runs in the next round, even with no P0"
         on_success:
@@ -1665,7 +1652,7 @@ completion_protocol:
       dedups task_completed (already emitted at creation) and emits gate_result once per
       (slug, day), updating only if the verdict value changes.
     note: "This is the agent-written stable marker the hook consumes. The hook NEVER parses COMPLETION prose for gate verdicts (prose is fragile + collides with template menu lines)."
-  step5: "创建 completion-report.md（必须含 `## Reflexion History` 小节 + frontmatter `gate3_verdict:` 占位字段）"
+  step5: "创建 completion-report.md（必须含 `## Reflexion History` 小节 + frontmatter `gate3_verdict:` 占位字段 + the `test_first:` line and `## Test first` (1_6_test_first) + `## Built vs designed`）。`## Built vs designed`: compare what you built with what was designed — each handoff decision (§4.0 `D<n>`), the handoff's file list (§7) and each §9.1 row, on the simple tier each item of the journal line's plan — and write one line per difference, `- <D<n> | AC<n> | file list | plan item>: designed <x> — built <y> — why <z>`, or the single line `none — built as designed`. A difference is a place where the build departs from what the design states (a decision, a row's expected evidence, the file list, a plan item); a choice the design left open is not one. The section states the result as it now stands: a rework brings it up to date in place."
   step5b_reflexion_history:
     name: "Write ## Reflexion History section (FR5 — observational reflexion emission)"
     blocking: false

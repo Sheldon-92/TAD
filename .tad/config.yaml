@@ -1,6 +1,6 @@
-# TAD Configuration v4.0.13 - Full is the Default Channel (lite frozen 2026-08-13)
+# TAD Configuration v4.0.14 - Full is the Default Channel (lite frozen 2026-08-13)
 method: TAD
-version: 4.0.13
+version: 4.0.14
 description: Triangle Agent Development - Cora conducts, Alex designs, Blake builds; independent gates check the work + Knowledge Search (brain-native) + 25 Capability Packs + Cross-Platform + Research Engine
 last_updated: 2026-08-02
 
@@ -282,6 +282,10 @@ rollout_plan:
 
 # ==================== 版本控制 ====================
 version_history:
+  v4.0.14:
+    date: "2026-12-08"
+    changes:
+      - "Patch release: framework changes since 4.0.13 (tiny tier and one-page rule, project map, test first and real-path acceptance, the late-November harness fixes, small fixes of 2026-12-07/08); see CHANGELOG [4.0.14] and docs/releases/v4.0.14-release.md"
   v4.0.13:
     date: "2026-11-23"
     changes:
@@ -413,11 +417,6 @@ backward_compatibility:
 
 # ==================== Optional Features ====================
 optional_features:
-  tdd_enforcement:
-    enabled: false  # Set to true to enable TDD mode in Blake's *develop
-    description: "When enabled, Blake follows RED-GREEN-REFACTOR cycle during implementation"
-    skill_path: ".tad/skills/tdd-enforcement/SKILL.md"
-
   git_worktree:
     enabled: true  # Worktree support available (triggered by --worktree flag)
     description: "When *develop --worktree is used, creates isolated branch for implementation"

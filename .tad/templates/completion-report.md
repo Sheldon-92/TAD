@@ -140,6 +140,20 @@ path/to/new-file2.ts  # [用途说明]
 
 ---
 
+## Test first
+
+<!-- conductor-protocol step_Y5 item 1c; blake 1_6_test_first. Paste here the failing output of the check that proves the change, run on the unchanged tree before the change. Write the line below in one of its two shapes; the not-applicable shape is `not-applicable — <condition>` and holds only for a wording-only change (the condition in step_Y5 item 1c). A rework puts its own test_first line in its `## Rework <n>` section. -->
+
+test_first: <check> — failed before: <## Test first, or the before file path>
+
+## Built vs designed
+
+<!-- conductor-protocol step_Y5 item 4; blake completion_protocol step5. Compare what you built with what was designed: each handoff decision (§4.0 D<n>), the handoff's file list (§7) and each §9.1 row; on the simple tier each item of the journal line's plan. One line per difference in the shape below, or the single line `none — built as designed`. A choice the design left open is not a difference. A rework brings this section up to date in place. -->
+
+- <D<n> | AC<n> | file list | plan item>: designed <x> — built <y> — why <z>
+
+---
+
 ## 🔗 Provenance (Artifact Generation Record)
 
 > How key artifacts were produced. Fill for every created/modified file

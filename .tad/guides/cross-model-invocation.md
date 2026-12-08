@@ -1,10 +1,10 @@
 # Cross-Model Invocation Guide
 
-> Validated against: Codex CLI v0.125.0, Gemini CLI v0.39.1 (spike 2026-05-03)
+> Validated against: Codex CLI v0.125.0 (with the former full-auto flag) and Gemini CLI v0.39.1 (spike 2026-05-03). The 2026-11 Codex forms below (`--sandbox workspace-write`) follow https://learn.chatgpt.com/docs/non-interactive-mode and have not been run on a real Codex.
 >
-> Architecture.md references: `codex exec --full-auto VALIDATED in Phase 2 Dogfood`,
+> Architecture.md references: `codex exec` with the former full-auto flag VALIDATED in Phase 2 Dogfood (2026-05),
 > `Codex stderr failed to record rollout items is Benign`,
-> `codex exec review --commit Incompatible with --full-auto [PROMPT]`,
+> `codex exec review --commit` was incompatible with the former full-auto flag plus a positional PROMPT (2026-05),
 > `codex exec --skip-git-repo-check Required for Non-Git Project Directories`,
 > `Gemini CLI: -p Flag Required for Non-TTY / Sub-Agent Invocation`,
 > `Gemini CLI -p Mode is Read-Only`,
@@ -17,15 +17,15 @@
 ### 基本调用
 
 ```bash
-# 主调用模式（VALIDATED — Phase 2 dogfood confirmed）
-codex exec --full-auto "prompt text"
+# 主调用模式（2026-05 dogfood 验证的是旧的全自动参数；新写法未在真实 Codex 上跑过）
+codex exec --sandbox workspace-write "prompt text"
 
-# 通过 stdin 注入上下文（推荐：比 --full-auto + 位置参数更可靠）
+# 通过 stdin 注入上下文（推荐：stdin 比位置参数更可靠，2026-05 在旧参数下观察）
 { echo "instructions:"; cat /path/to/file.txt; } \
-  | codex exec --full-auto "follow the instructions above"
+  | codex exec --sandbox workspace-write "follow the instructions above"
 
-# 非 git 目录必须加此 flag
-codex exec --skip-git-repo-check --full-auto "prompt"
+# 非 git 目录需要加此 flag（2026-05 在旧参数下观察）
+codex exec --skip-git-repo-check --sandbox workspace-write "prompt"
 ```
 
 ### 场景模板
@@ -34,35 +34,35 @@ codex exec --skip-git-repo-check --full-auto "prompt"
 ```bash
 git diff HEAD~1..HEAD > /tmp/tad-review-diff.txt
 { echo "Review this diff for bugs and quality:"; echo ""; cat /tmp/tad-review-diff.txt; } \
-  | codex exec --full-auto "Provide structured code review with P0/P1/P2 findings"
+  | codex exec --sandbox workspace-write "Provide structured code review with P0/P1/P2 findings"
 ```
 
 **SKILL 注入 + 任务：**
 ```bash
 cat .agents/skills/blake/SKILL.md \
-  | codex exec --full-auto "You are Blake. Analyze the handoff at .tad/active/handoffs/HANDOFF-*.md and list implementation steps"
+  | codex exec --sandbox workspace-write "You are Blake. Analyze the handoff at .tad/active/handoffs/HANDOFF-*.md and list implementation steps"
 ```
 
 ### Flag 参考
 
 | Flag | 作用 |
 |------|------|
-| `--full-auto` | 非交互执行（必须用于 Bash tool 调用） |
-| `--skip-git-repo-check` | 非 git 目录时必加 |
+| `--sandbox workspace-write` | 脚本里允许改文件的非交互执行；旧的全自动参数 2026-11 已删除（https://learn.chatgpt.com/docs/non-interactive-mode）；未在真实 Codex 上跑过 |
+| `--skip-git-repo-check` | 非 git 目录时需要加（2026-05 在旧参数下观察） |
 | `-m "model-name"` | 指定模型版本 |
 
 > ⚠️ `--settings` 和 `--permission-mode` 是 **Claude Code (`claude -p`)** 的 flag，不是 `codex exec` 的 flag。两者不可混用。
 
 ### 已知坑
 
-- **`--commit` 与 `--full-auto [PROMPT]` 不兼容**：用 stdin 方案替代  
-  ❌ `codex exec review --commit abc123 --full-auto "review"`  
-  ✅ `{ echo "review:"; cat diff.txt; } | codex exec --full-auto "review"`
+- **`--commit` 与位置参数 PROMPT 不兼容（2026-05 在旧参数下观察）**：用 stdin 方案替代  
+  ❌ `codex exec review --commit abc123 旧的全自动参数 "review"`  
+  改用：`{ echo "review:"; cat diff.txt; } | codex exec --sandbox workspace-write "review"`
 
 - **stderr 噪音是良性的**：`failed to record rollout items` 是内部 bookkeeping log，  
   不是错误。**用 exit code 判断成功，不用 stderr 缺失。**
 
-- **Sandbox = workspace-write**：可以读 + 写 + 执行（workdir + /tmp + ~/.codex/memories）
+- **Sandbox = workspace-write**：可以读 + 写 + 执行（workdir + /tmp + ~/.codex/memories）（2026-05 在旧参数下观察；`--sandbox workspace-write` 写法未实测）
 
 - **Exit code 是唯一真相**：`if [ $? -eq 0 ]; then ...`，不要 grep stderr
 
@@ -161,7 +161,7 @@ run_codex_review() {
   local diff_file="$1"
   if command -v codex >/dev/null 2>&1; then
     { echo "Review this diff:"; echo ""; cat "$diff_file"; } \
-      | codex exec --full-auto "Provide structured code review with P0/P1/P2 findings"
+      | codex exec --sandbox workspace-write "Provide structured code review with P0/P1/P2 findings"
     return $?
   else
     return 1  # caller decides: tell user or silent fallback

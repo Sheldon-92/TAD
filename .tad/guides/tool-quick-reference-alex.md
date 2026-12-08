@@ -16,12 +16,12 @@
 - **Path:** `codex` (Homebrew global)
 - **Preflight:** `command -v codex >/dev/null 2>&1`
 - **Key commands:**
-  - Execute: `echo "$prompt" | codex exec --full-auto "instructions"`
-  - Code review: `{ echo "Review:"; cat diff.txt; } | codex exec --full-auto "P0/P1/P2 findings"`
-  - SKILL inject: `cat SKILL.md | codex exec --full-auto "follow the protocol"`
+  - Execute: `echo "$prompt" | codex exec --sandbox workspace-write "instructions"`
+  - Code review: `{ echo "Review:"; cat diff.txt; } | codex exec --sandbox workspace-write "P0/P1/P2 findings"`
+  - SKILL inject: `cat SKILL.md | codex exec --sandbox workspace-write "follow the protocol"`
   - Resume session: `codex exec resume --last`
   - Non-git dir: add `--skip-git-repo-check`
-- **Constraints:** Sandbox workspace-write; stderr noise is benign; use exit code for success
+- **Constraints:** Sandbox workspace-write (per the docs https://learn.chatgpt.com/docs/non-interactive-mode; 2026-11 form not run on a real Codex); stderr noise is benign; use exit code for success
 - **Full guide:** `.tad/guides/cross-model-invocation.md`
 
 ### Gemini CLI
@@ -109,7 +109,7 @@ printf '\n---\n' >> /tmp/tad-challenge-findings.md
 cat .tad/evidence/research/{slug}/{date}-ask-findings.md >> /tmp/tad-challenge-findings.md
 
 # Codex (stdin=data, positional=instruction)
-codex_result=$(cat /tmp/tad-challenge-findings.md | codex exec --full-auto --skip-git-repo-check \
+codex_result=$(cat /tmp/tad-challenge-findings.md | codex exec --sandbox workspace-write --skip-git-repo-check \
   "$CHALLENGE_INSTRUCTION" 2>/dev/null)
 
 # Gemini (stdin=data, -p=instruction)

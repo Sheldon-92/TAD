@@ -225,6 +225,11 @@ _wiring_args=()
 for _wf in .claude/settings.json .codex/hooks.json .cursor/hooks.json .opencode/plugins/tad-hooks.ts; do
   if [ -f "$ROOT/$_wf" ]; then
     _wiring_args[${#_wiring_args[@]}]="$ROOT/$_wf"
+  elif [ "$_wf" = ".claude/settings.json" ] && [ -f "$ROOT/tad.sh" ] && [ -f "$ROOT/.tad/templates/claude/settings.json" ]; then
+    # Framework source repo only (root tad.sh, which the installer never
+    # copies into a target): no live Claude settings, so the wiring is read
+    # from the template the installer copies (s-component-baseline, 2026-12-07).
+    _wiring_args[${#_wiring_args[@]}]="$ROOT/.tad/templates/claude/settings.json"
   else
     P1="${P1}UNVERIFIABLE wiring: $_wf absent
 "

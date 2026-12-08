@@ -222,6 +222,7 @@ publish_protocol:
           bash .tad/hooks/lib/release-verify.sh provenance "$PWD"
           bash .tad/hooks/lib/release-verify.sh framework-provenance "$PWD"
           bash .tad/hooks/lib/release-verify.sh release-notes "$PWD" "$NEW"   # exit 1 blocks every release type: the upgrade reader sees no line of the new CHANGELOG section
+          bash .tad/hooks/lib/release-verify.sh agents-size "$PWD"   # a WARN (exit 0) is recorded in the release record and does not block; exit 2 = wiring failure
         Order constraints:
         1. After the version-bump commit exists, also run `.tad/scripts/gen-framework-provenance.sh`
            and commit .tad/provenance/framework-released.tsv and .sha1 (the release-file ledger;
@@ -263,7 +264,7 @@ publish_protocol:
            台账是派生索引，禁止手改。
         4. 散文状态面回读（2026-10-06 补，EPIC-20261006 收口漏网归因）：
            语义状态面不入脚本（脚本只查字面）——收口执行者人工回读
-           AGENTS.md 的 Runtime status 段与 Known Gaps、以及当期 Epic/链
+           AGENTS.md 的 Runtime status 段与 Known Gaps（全文在 docs/MULTI-PLATFORM.md）、以及当期 Epic/链
            状态件的 Status 行，逐处与当期事实对照，不一致即当场回写并
            记入收口记录；漏读此步不许宣告发版完成。
       blocking: true
@@ -275,7 +276,7 @@ publish_protocol:
         this step and a note in the release record):
         {claude-code, codex, opencode, cursor} (claude-code added 2026-10-09:
         restored as an install target) — the same runtime set as AGENTS.md
-        Known Gaps P4.
+        Known Gaps P4 (full text: docs/MULTI-PLATFORM.md, Known Gaps moved from AGENTS.md).
 
         A live-regression transcript is one file per runtime per cycle at
         `.tad/evidence/live-regression/<runtime>-<YYYYMMDD>.md` with exactly

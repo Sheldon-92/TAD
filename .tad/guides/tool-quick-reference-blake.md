@@ -7,10 +7,10 @@
 - **Path:** `codex` (Homebrew global)
 - **Preflight:** `command -v codex >/dev/null 2>&1`
 - **Key commands:**
-  - Code review from diff: `{ echo "Review:"; git diff HEAD~1..HEAD; } | codex exec --full-auto "P0/P1/P2 findings"`
-  - SKILL-aware review: `cat .agents/skills/blake/SKILL.md | codex exec --full-auto "Review handoff implementation"`
+  - Code review from diff: `{ echo "Review:"; git diff HEAD~1..HEAD; } | codex exec --sandbox workspace-write "P0/P1/P2 findings"`
+  - SKILL-aware review: `cat .agents/skills/blake/SKILL.md | codex exec --sandbox workspace-write "Review handoff implementation"`
   - Non-git dir: add `--skip-git-repo-check`
-- **Constraints:** Sandbox workspace-write; stderr noise benign; exit code = truth
+- **Constraints:** Sandbox workspace-write (per the docs https://learn.chatgpt.com/docs/non-interactive-mode; 2026-11 form not run on a real Codex); stderr noise benign; exit code = truth
 - **NOT a substitute for** Layer 2 code-reviewer sub-agent (independent second opinion only)
 - **Full guide:** `.tad/guides/cross-model-invocation.md`
 

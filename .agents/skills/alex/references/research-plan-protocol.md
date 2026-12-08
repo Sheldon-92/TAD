@@ -204,6 +204,7 @@ research_plan_protocol:
              gemini_available=$(command -v gemini >/dev/null 2>&1 && echo 1 || echo 0)
              (Cache codex_available / gemini_available now even when run_adversarial_challenge==off, so 4c/5b never read an unset var.)
              If run_adversarial_challenge == on AND both == 0 → WARN "adversarial review unavailable — both Codex and Gemini missing" → skip to Phase 1
+               (before that skip, this branch first runs: printf '跨模型这一步没跑：Codex 未安装\n')
            → Step 3: Assemble challenge payload:
              Collect all Phase 0 research questions into a temp file:
              rm -f /tmp/tad-challenge-plan.md
@@ -211,15 +212,19 @@ research_plan_protocol:
              printf '\n---\n## 研究问题列表\n' >> /tmp/tad-challenge-plan.md
              (Append the Phase 0 question list from conversation context via printf '%s\n' >> /tmp/tad-challenge-plan.md)
            → Step 4: Invoke models (sequential: Codex → Gemini):
+             (Codex flag form per https://learn.chatgpt.com/docs/non-interactive-mode; not run on a real Codex)
              If codex_available == 1:
-               codex_result=$(cat /tmp/tad-challenge-plan.md | codex exec --full-auto --skip-git-repo-check \
+               codex_result=$(cat /tmp/tad-challenge-plan.md | codex exec --sandbox workspace-write --skip-git-repo-check \
                  "$CHALLENGE_INSTRUCTION" 2>/dev/null)
                codex_exit=$?
                if [ $codex_exit -eq 0 ] && [ -n "$codex_result" ]; then
                  printf '%s' "$codex_result" > .tad/evidence/research/{slug}/challenge-plan-codex.md
                else
                  printf 'UNAVAILABLE: Codex exit %d' "$codex_exit" > .tad/evidence/research/{slug}/challenge-plan-codex.md
+                 printf '跨模型这一步没跑：Codex exit %d\n' "$codex_exit"
                fi
+             If codex_available == 0:
+               printf '跨模型这一步没跑：Codex 未安装\n'
              If gemini_available == 1:
                gemini_result=$(cat /tmp/tad-challenge-plan.md | gemini -p \
                  "$CHALLENGE_INSTRUCTION" 2>/dev/null)
@@ -567,9 +572,16 @@ research_plan_protocol:
 
            → Step 3: Invoke models:
              Use cached preflight results (codex_available / gemini_available from Phase 0c).
-             Codex: cat /tmp/tad-challenge-findings.md | codex exec --full-auto --skip-git-repo-check \
-               "$CHALLENGE_INSTRUCTION" 2>/dev/null
-             Save to .tad/evidence/research/{slug}/challenge-findings-r{challenge_round}-codex.md (exit code gate: printf '%s' on success, printf 'UNAVAILABLE: ...' on failure)
+             Codex:
+               codex_result=$(cat /tmp/tad-challenge-findings.md | codex exec --sandbox workspace-write --skip-git-repo-check \
+                 "$CHALLENGE_INSTRUCTION" 2>/dev/null)
+               codex_exit=$?
+               if [ $codex_exit -eq 0 ] && [ -n "$codex_result" ]; then
+                 printf '%s' "$codex_result" > .tad/evidence/research/{slug}/challenge-findings-r{challenge_round}-codex.md
+               else
+                 printf 'UNAVAILABLE: Codex exit %d' "$codex_exit" > .tad/evidence/research/{slug}/challenge-findings-r{challenge_round}-codex.md
+                 printf '跨模型这一步没跑：Codex exit %d\n' "$codex_exit"
+               fi
              Gemini: cat /tmp/tad-challenge-findings.md | gemini -p \
                "$CHALLENGE_INSTRUCTION" 2>/dev/null
              Save to .tad/evidence/research/{slug}/challenge-findings-r{challenge_round}-gemini.md (exit code gate)
@@ -713,9 +725,16 @@ research_plan_protocol:
 
              → Invoke models:
                Use cached preflight results.
-               Codex: cat /tmp/tad-challenge-actions.md | codex exec --full-auto --skip-git-repo-check \
-                 "$CHALLENGE_INSTRUCTION" 2>/dev/null
-               Save to .tad/evidence/research/{slug}/challenge-actions-codex.md (exit code gate)
+               Codex:
+                 codex_result=$(cat /tmp/tad-challenge-actions.md | codex exec --sandbox workspace-write --skip-git-repo-check \
+                   "$CHALLENGE_INSTRUCTION" 2>/dev/null)
+                 codex_exit=$?
+                 if [ $codex_exit -eq 0 ] && [ -n "$codex_result" ]; then
+                   printf '%s' "$codex_result" > .tad/evidence/research/{slug}/challenge-actions-codex.md
+                 else
+                   printf 'UNAVAILABLE: Codex exit %d' "$codex_exit" > .tad/evidence/research/{slug}/challenge-actions-codex.md
+                   printf '跨模型这一步没跑：Codex exit %d\n' "$codex_exit"
+                 fi
                Gemini: cat /tmp/tad-challenge-actions.md | gemini -p \
                  "$CHALLENGE_INSTRUCTION" 2>/dev/null
                Save to .tad/evidence/research/{slug}/challenge-actions-gemini.md (exit code gate)

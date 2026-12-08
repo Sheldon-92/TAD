@@ -23,15 +23,15 @@ cross_model_invocation:
       command_template: |
         git diff HEAD~1..HEAD > /tmp/tad-review-diff.txt
         { echo "Review this diff:"; cat /tmp/tad-review-diff.txt; } \
-          | codex exec --full-auto "Provide structured code review with P0/P1/P2 findings"
+          | codex exec --sandbox workspace-write "Provide structured code review with P0/P1/P2 findings"
       output_integration: "整合到 Layer 2 报告作为 'External Review (Codex)' 补充视角"
       not_a_substitute: "不替代内部 code-reviewer sub-agent — 是额外独立视角"
 
     codex_implement:
       when: "用户要求用 Codex 实现某个功能或生成代码"
       command_template: |
-        codex exec --full-auto "specific implementation prompt"
-      note: "Codex 可写文件（workspace-write sandbox）"
+        codex exec --sandbox workspace-write "specific implementation prompt"
+      note: "Codex 可写文件（workspace-write sandbox，据官方文档 https://learn.chatgpt.com/docs/non-interactive-mode；2026-11 的写法未在真实 Codex 上跑过）"
       non_git_caveat: "非 git 目录加 --skip-git-repo-check flag"
 
     gemini_research:

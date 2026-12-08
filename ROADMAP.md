@@ -1,7 +1,7 @@
 # Roadmap
 trust: disk-verified 2026-10-27T22:06 UTC by Blake
 
-> Strategic direction for TAD. Updated 2026-11-23 for v4.0.13.
+> Strategic direction for TAD. Updated 2026-12-08 for v4.0.14.
 > See [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) for current state and
 > [NEXT.md](./NEXT.md) for the tactical queue.
 
@@ -26,7 +26,7 @@ Primary references: [README](./README.md), [project context](./PROJECT_CONTEXT.m
 | Local Wiki research | Complete | File-is-truth research, stdlib FTS5 retrieval, and native rendered-page capture are accepted. Public YouTube captions remain experimental; Whisper/vector retrieval wait for measured need. |
 | Capability Builder `create` / `evolve` / `package` | Phases 1–3 complete | Projects can create, validate, project, and behaviorally prove locally owned Agent Skills, evolve them fixture-first on a concrete signal, and explicitly package one Skill as one Plugin. |
 | v3.0.0 release | Published | Runtime consolidated on a single `.agents/skills/` tree. See [CHANGELOG](./CHANGELOG.md). |
-| Platform Adapters P1+P3 | Complete | Installer accepts `claude-code\|codex\|opencode\|cursor`; P2 (lifecycle hooks) has an adapter on all four (Claude Code: only when the project has no `.claude/settings.json`; Codex: no PreCompact). P4 (live regression) is partial: see AGENTS.md Known Gaps. |
+| Platform Adapters P1+P3 | Complete | Installer accepts `claude-code\|codex\|opencode\|cursor`; P2 (lifecycle hooks) has an adapter on all four (Claude Code: only when the project has no `.claude/settings.json`; Codex: no PreCompact). P4 (live regression) is partial: see AGENTS.md Known Gaps and docs/MULTI-PLATFORM.md (Known Gaps, moved from AGENTS.md). |
 
 ## Active and parked work
 
@@ -45,7 +45,7 @@ Before starting any remaining item, revalidate it against current code because s
 ## Revisit when evidence appears
 
 - **YOLO2 default-on:** reconsider only after a new human-authorized real-work evaluation demonstrates enough reliability and acceptable cost.
-- **Per-harness verification:** extend live regression to every harness whose baseline is missing or failed (see AGENTS.md Known Gaps); one adapter failure must not block the verified core.
+- **Per-harness verification:** extend live regression to every harness whose baseline is missing or failed (see AGENTS.md Known Gaps and docs/MULTI-PLATFORM.md); one adapter failure must not block the verified core.
 - **Capability evolution:** run `evolve` on a Skill only when a concrete regression fixture or explicit new requirement exists.
 - **Local Wiki media retrieval:** add audio download/Whisper or persisted/vector retrieval only when current text and FTS5 paths show a measured gap.
 - **Remaining capability-pack evals:** expand behavioral evaluation as real projects exercise the packs, rather than creating a speculative all-pack campaign.
