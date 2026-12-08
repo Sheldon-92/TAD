@@ -1,5 +1,5 @@
 # TAD Brain Index
-Generated: 2026-11-23 09:01
+Generated: 2026-12-08 14:08
 
 ## Principles
 | Entry | Keywords | Summary |
@@ -63,7 +63,7 @@ Generated: 2026-11-23 09:01
 | Default Behavior (no role specified) | default behavior no role specified  | If no role is requested, act as a general TAD assistant: |
 | Capability Packs (Domain Expertise) | capability packs domain expertise  | When a user's task matches a capability pack's keywords, announce a pointer — never Read the pack file up front. These |
 | Codex-Specific Notes (Codex harness only — not applicable to Claude Code/OpenCode/Cursor) | codex-specific notes codex harness only not applicable to claude code opencode cursor  | - Use `codex exec resume --last` to continue multi-turn TAD workflows |
-| Known Gaps (OpenCode / Cursor) | known gaps opencode cursor  | - **P2 — Hook adapters (implemented 2026-10-06, Epic Phase 3)**: OpenCode lifecycle hooks ship as the tad.sh-projected |
+| Known Gaps (OpenCode / Cursor) | known gaps opencode cursor  | - **P2 — Hook adapters (implemented 2026-10-06, Epic Phase 3)**: OpenCode hooks ship as the tad.sh-projected plugin `. |
 | Frozen Channel: TAD Lite (Explicit Invocation Only) | frozen channel tad lite explicit invocation only  | TAD Lite is a frozen experiment since 2026-08-13: no new work is started there, in-flight `LITE-*.md` contracts run to c |
 
 ## Active Handoffs
@@ -89,7 +89,7 @@ Generated: 2026-11-23 09:01
 | Directory | Files | Topic |
 |-----------|-------|-------|
 | evidence/pm/ | 1 | pm |
-| evidence/releases/ | 3 | releases |
+| evidence/releases/ | 4 | releases |
 | evidence/reviews/ | 1 | reviews |
 | evidence/yolo/ | 4 | yolo |
 
