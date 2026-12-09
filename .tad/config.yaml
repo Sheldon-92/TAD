@@ -283,7 +283,7 @@ rollout_plan:
 # ==================== 版本控制 ====================
 version_history:
   v4.0.14:
-    date: "2026-12-08"
+    date: "2026-12-09"
     changes:
       - "Patch release: framework changes since 4.0.13 (tiny tier and one-page rule, project map, test first and real-path acceptance, the late-November harness fixes, small fixes of 2026-12-07/08); see CHANGELOG [4.0.14] and docs/releases/v4.0.14-release.md"
   v4.0.13:

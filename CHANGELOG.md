@@ -5,7 +5,7 @@ All notable changes to the TAD Framework will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.0.14] - 2026-12-08
+## [4.0.14] - 2026-12-09
 
 Patch release: the framework changes made since 4.0.13 (a tiny form of the simple tier and a one-page rule, the project map Cora keeps, test first and real-path acceptance with a built-vs-designed check, the late-November harness fixes, and small fixes of 2026-12-07/08). Shipped as the 4.0.13 public base plus an allow-list of framework files.
 
@@ -17,7 +17,7 @@ Patch release: the framework changes made since 4.0.13 (a tiny form of the simpl
 - **Corrections to the 4.0.13 note** The 4.0.13 release note is unchanged; its corrections are in `docs/releases/v4.0.14-release.md` (section "Corrections to the 4.0.13 note").
 ### Known
 
-- Carried as known: the three pack-meta P1 findings of the 4.0.12 review; the `ac2.12` sequence of `.tad/tests/installer-data-safety-fixture.sh` stays red as carried; the light acceptance of the test-first and built-vs-designed rules (Gate 4 CONDITIONAL); `ci/tad-tests.yml` is still held.
+- Carried as known: the three pack-meta P1 findings of the 4.0.12 review; the `ac2.12` sequence of `.tad/tests/installer-data-safety-fixture.sh`, not re-run in 4.0.14; red at 4.0.13; the light acceptance of the test-first and built-vs-designed rules (Gate 4 CONDITIONAL); `ci/tad-tests.yml` is still held.
 
 ## [4.0.13] - 2026-11-23
 
